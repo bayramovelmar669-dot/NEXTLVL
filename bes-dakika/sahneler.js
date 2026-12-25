@@ -24,14 +24,14 @@ esya('buhar', (g) => { add(g, ball(.17), '#ffffff'); });
 const TEL = { armR: [70, 14, 100] };
 function saat(x, y, z, donus, boy = 1) { koy('saat', { x, y, z, boy }); koy('ibre', { x, y, z, rz: -donus, boy }); koy('ibre#2', { x, y, z, rz: -donus / 12 - 150, boy: boy * .75 }); }
 
-plan('meydan', { sesler: (c) => [['ding', c.an('beş')], ['pat', c.an('asla')]] }, (c) => {
-  const u = c.t > c.an('asla');
+plan('meydan', { sesler: (c) => [['ding', c.an('beş')], ['pat', c.an('heç')]] }, (c) => {
+  const u = c.t > c.an('heç');
   poz('muhtar', { ...(u ? POSES.point(c.t) : POSES.stand(c.t)), x: -3.2, z: -7, yaw: -16, face: u ? 'yell' : 'focus' });
   kamera({ bak: [-6.2, 4.4, -7], uzak: track(c.k, [[0, 24], [1, 20]]), yon: 10, yukseklik: 5 });
 });
 
-plan('sokak', { sesler: (c) => [['pop', c.an('geliyorum')], ['uzgun', c.an('kar')]] }, (c) => {
-  const kis = c.t > c.an('kar') - .1;
+plan('sokak', { sesler: (c) => [['pop', c.an('gəlirəm')], ['uzgun', c.an('qış')]] }, (c) => {
+  const kis = c.t > c.an('qış') - .1;
   poz('resad', { ...POSES.stand(c.t), ...TEL, x: 0, z: 1, face: kis ? 'smile' : 'happy' });
   elde('resad', 'R', 'telefon', { rx: 170, boy: .75 });
   if (c.t > c.an('beş')) balon('resad', 'Gəlirəm, gəlirəm!');
@@ -44,15 +44,15 @@ plan('sokak', { sesler: (c) => [['pop', c.an('geliyorum')], ['uzgun', c.an('kar'
 });
 
 plan('meydan', { sesler: (c) => [['boing', c.an('saat')]] }, (c) => {
-  const k = smooth(c.an('dev') - .2, c.an('saat') + .1, c.t);
+  const k = smooth(c.an('nəhəng') - .2, c.an('saat') + .1, c.t);
   saat(1.6, 3.6 * 1.25 + (1 - k) * 14, -2, c.t * 40, 1.25);
   poz('elnur', { ...(k > .9 ? POSES.cheer(c.t) : { ...POSES.stand(c.t), armL: [20, 40, 70], armR: [20, 40, 70] }), x: -2.2, z: 2, yaw: 12, face: k > .9 ? 'grin' : 'focus' });
   if (k >= 1) puf(c.t - c.an('saat') - .1, { x: 1.6, y: .4, z: -1, boy: 1.5 });
   kamera({ bak: [0, 4.4, 0], uzak: 18.5, yon: -8, yukseklik: 3, sars: k > .95 ? .5 * (1 - smooth(0, .4, c.t - c.an('saat'))) : 0 });
 });
 
-plan('meydan', { isik: 'aksam', sesler: (c) => [['ding', c.an('çaya')]] }, (c) => {
-  const ic = Math.max(0, Math.sin((c.t - c.an('çaya')) * 3)) * .5;
+plan('meydan', { isik: 'aksam', sesler: (c) => [['ding', c.an('çay')]] }, (c) => {
+  const ic = Math.max(0, Math.sin((c.t - c.an('çay')) * 3)) * .5;
   koy('sandalye', { x: -1.9, z: -1 }); saat(-1.9, 4.1, -.4, 150, .95);
   koy('masa', { x: 1.2, z: 1.6 }); koy('caydanlik', { x: 2.2, y: 2.44, z: 1.9, boy: .7 });
   koy('kol', { x: .1, y: 3.5, z: .9, rz: -70, rx: 20 }); koy('cay', { x: 1, y: 3.5 + ic, z: 1.4, boy: 1.5 });
@@ -61,15 +61,15 @@ plan('meydan', { isik: 'aksam', sesler: (c) => [['ding', c.an('çaya')]] }, (c) 
   kamera({ bak: [.3, 4, 0], uzak: track(c.k, [[0, 19.5], [1, 17.5]]), yon: 8, yukseklik: 7 });
 });
 
-plan('sokak', { sesler: (c) => [['pop', c.an('herkesi')], ['ding', c.an('önceden')]] }, (c) => {
-  poz('elnur', { ...POSES.yell(c.t), x: 0, z: 3, face: c.t > c.an('önceden') ? 'grin' : 'yell2' });
-  if (c.t > c.an('herkesi')) balon('elnur', 'Dünən gəlin!');
+plan('sokak', { sesler: (c) => [['pop', c.an('hamını')], ['ding', c.an('qabaq')]] }, (c) => {
+  poz('elnur', { ...POSES.yell(c.t), x: 0, z: 3, face: c.t > c.an('qabaq') ? 'grin' : 'yell2' });
+  if (c.t > c.an('hamını')) balon('elnur', 'Dünən gəlin!');
   kalabalik(c.t, { n: 8, alan: [-5, -6, 5, -3], hal: 'stand', face: 'happy' });
   kamera({ bak: 'elnur', uzak: track(c.k, [[0, 9], [1, 11]]), yon: -18, yukseklik: 13 });
 });
 
-plan('meydan', { isik: 'gece', sesler: (c) => [['adim', c.an('gün'), .9], ['uzgun', c.an('geç')]] }, (c) => {
-  const z = track(c.t, [[c.an('gün'), -15], [c.an('geldi') + .2, -1]]), dur = c.t > c.an('geldi') + .2, y = dur ? POSES.cheer : (t) => POSES.run(t * 9);
+plan('meydan', { isik: 'gece', sesler: (c) => [['adim', c.an('gün'), .9], ['uzgun', c.an('gec')]] }, (c) => {
+  const z = track(c.t, [[c.an('gün'), -15], [c.an('gəldi') + .2, -1]]), dur = c.t > c.an('gəldi') + .2, y = dur ? POSES.cheer : (t) => POSES.run(t * 9);
   if (c.t > c.an('gün')) {
   poz('resad', { ...y(c.t), x: -3, z, face: 'happy' }); poz('muhtar', { ...y(c.t + .3), x: 3, z: z - .6, face: 'grin' });
   elde('muhtar', 'R', 'cay', { boy: 1.4, rx: 0 });
@@ -79,7 +79,7 @@ plan('meydan', { isik: 'gece', sesler: (c) => [['adim', c.an('gün'), .9], ['uzg
   kamera({ bak: [0, 4.3, 0], uzak: 18.5, yon: 0, yukseklik: 9 });
 });
 
-plan('sokak', { isik: 'aksam', sesler: (c) => [['pop', c.an('annesine')]] }, (c) => {
+plan('sokak', { isik: 'aksam', sesler: (c) => [['pop', c.an('anasına')]] }, (c) => {
   poz('elnur', { ...POSES.stand(c.t), ...TEL, x: 0, z: 0, lean: 5, face: c.t > c.an('beş') ? 'smile' : 'worry' });
   elde('elnur', 'R', 'telefon', { rx: 170, boy: .75 });
   if (c.t > c.an('beş')) balon('elnur', 'Beş dəqiqəyə!');
@@ -87,12 +87,12 @@ plan('sokak', { isik: 'aksam', sesler: (c) => [['pop', c.an('annesine')]] }, (c)
 });
 
 function sakalli(p) { poz('elnur', p); koy('sakal', { x: p.x, y: 4.02, z: p.z + .74 }); }
-plan('ev', { ic: true, sesler: (c) => [['pat', c.an('kapıyı')], ['dramatik', c.an('sakalı')]] }, (c) => {
+plan('ev', { ic: true, sesler: (c) => [['pat', c.an('qapını')], ['dramatik', c.an('saqqalı')]] }, (c) => {
   sakalli({ x: 5.6, z: -6.6, armL: [8, 6, 8], armR: [150 + 10 * Math.sin(c.t * 9), 10, 5], face: 'awkward' });
-  kamera({ bak: [5.4, 3.6, -6.6], uzak: track(c.t, [[0, 9], [c.an('sakalı'), 9], [c.s, 12]]), yon: -14, yukseklik: 3 });
+  kamera({ bak: [5.4, 3.6, -6.6], uzak: track(c.t, [[0, 9], [c.an('saqqalı'), 9], [c.s, 12]]), yon: -14, yukseklik: 3 });
 });
 
-plan('ev', { ic: true, isik: 'gunduz', sesler: (c) => [['ding', c.an('sıcaktı')], ['supriz', c.sozSonu]] }, (c) => {
+plan('ev', { ic: true, isik: 'gunduz', sesler: (c) => [['ding', c.an('isti')], ['supriz', c.sozSonu]] }, (c) => {
   const son = c.t > c.sozSonu;
   koy('masa', { x: 0, z: 3 }); koy('cay', { x: 0, y: 2.44, z: 3.3, boy: 1.5 });
   for (let i = 0; i < 6; i++) { const q = (c.t * .6 + i / 6) % 1; koy('buhar#' + i, { x: Math.sin(q * 6 + i) * .18, y: 3.7 + q * 1.3, z: 3.3, boy: .2 + Math.sin(q * 3.14) * .45 }); }
