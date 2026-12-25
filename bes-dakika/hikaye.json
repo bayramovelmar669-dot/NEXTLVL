@@ -1,0 +1,10 @@
+{"ad":"Beş dakika","kural":"BEŞ DƏQİQƏ BEŞ DƏQİQƏ DEYİL","ses":"ahmet","hiz":8,"muzik":"neseli","isik":"gunduz","planlar":[
+{"soz":"Bu kasabada beş dakika asla beş dakika sürmez.","bekle":0.2},
+{"soz":"Reşat beş dakikaya geliyorum dedi, kar yağdı.","bekle":0.7},
+{"soz":"Elnur buna inat, meydana dev bir saat getirdi.","bekle":0.3},
+{"soz":"Saat ilk gün çaya oturdu.","bekle":0.8},
+{"soz":"Elnur bu kez herkesi bir gün önceden çağırdı.","bekle":0.3},
+{"soz":"Herkes iki gün geç geldi.","bekle":0.8},
+{"soz":"Elnur pes etti, annesine beş dakikaya geliyorum dedi.","bekle":0.3},
+{"soz":"Kapıyı çaldığında sakalı beline inmişti.","bekle":0.6},
+{"soz":"Annesinin çayı hâlâ sıcaktı.","bekle":1.4}]}
