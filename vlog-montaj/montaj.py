@@ -7,8 +7,9 @@ S,SRC,OUT=Path(sys.argv[1]),sys.argv[2],sys.argv[3]; BAK=len(sys.argv)>4; FF=Pat
 W,H,F,SR=1080,1920,30,48000; KES=11.767
 # (başlanğıc, son, yaxınlaşma, səs)  orijinal saniyələrlə
 GIR=[(2.1,2.9,1.0,0),(34.2,34.9,1.08,0),(74.55,75.45,1.0,0)]
-SEQ=GIR+[(2.95,8.8,1.0,1),(9.6,11.7,1.1,1),(16.7,21.95,1.0,1),(23.3,25.15,1.12,1),(25.8,29.25,1.0,1),(29.75,33.95,1.1,1),(34.1,35.0,1.0,1),(35.45,39.85,1.0,1),(39.95,43.8,1.0,1),(43.95,49.8,1.1,1),(50.45,53.7,1.0,1),(53.75,56.0,1.08,1),(56.15,58.1,1.0,1),(58.4,60.45,1.08,1),(60.9,64.55,1.0,1),(65.4,66.95,1.1,1),(69.4,72.8,1.0,1),(73.4,75.75,1.0,1)]
+SEQ=GIR+[(2.95,8.8,1.0,1),(10.72,11.7,1.1,1),(16.7,21.95,1.0,1),(23.3,25.15,1.12,1),(25.8,29.25,1.0,1),(29.75,33.95,1.1,1),(34.1,35.0,1.0,1),(35.45,39.85,1.0,1),(39.95,43.8,1.0,1),(43.95,49.8,1.1,1),(50.45,53.7,1.0,1),(53.75,56.0,1.08,1),(56.15,58.1,1.0,1),(58.4,60.45,1.08,1),(60.9,64.55,1.0,1),(65.4,66.95,1.1,1),(69.4,72.8,1.0,1),(73.4,75.75,1.0,1)]
 n=[round((b-a)*F) for a,b,_,_ in SEQ]; bas=np.cumsum([0]+n)/F; SON=2.2; UZ=bas[-1]+SON
+KC=next(i for i,q in enumerate(SEQ) if q[0]==10.72)
 def yer(t):   # orijinal vaxt -> montaj vaxtı
     for i,(a,b,_,s) in enumerate(SEQ):
         if s and a<=t<b: return bas[i]+t-a
@@ -40,7 +41,7 @@ def baslik(a):
     return np.array(kolge(im,22,190))
 b0=bas[len(GIR)]; IK={}
 def ik(n,z):
-    if (n,z) not in IK: m=np.array(Image.open(Path(__file__).parent/'ikon'/f'{n}.webp').convert('RGBA').resize((z,z),Image.LANCZOS)); c=Image.new('RGBA',(z+60,z+60)); c.paste(Image.fromarray(m),(30,30)); IK[n,z]=np.array(kolge(c,12,120))
+    if (n,z) not in IK: m=np.array(Image.open(Path(__file__).parent/'ikon'/f'{n}.png').convert('RGBA').resize((z,z),Image.LANCZOS)); c=Image.new('RGBA',(z+60,z+60)); c.paste(Image.fromarray(m),(30,30)); IK[n,z]=np.array(kolge(c,12,120))
     return IK[n,z]
 def alt(soz,akt,z=80):   # altyazı: deyilən söz çəhrayı lövhədə
     q=soz.split(); bw=z*.30; L=[[]]; w=0
@@ -74,20 +75,21 @@ Q=[(baslik([(MT_['bas1'],270,AG),(MT_['bas2'],330,(255,92,160,255))]),0.12,b0+.4
 Q+=[(etiket(m,ic),yer(t),u,PY+30,'l') for t,u,m,ic in ET]
 Q+=[(baslik([(MT_['son1'],230,AG),(MT_['son2'],300,(255,92,160,255))]),bas[-1]+.1,SON,960,'b')]
 # sərbəst ikonlar: (montaj vaxtı, uzunluq, ikon, ölçü, x, y)
-ST=[(.25,b0-.1,'1f3db',230,250,1060),(.45,b0-.3,'1f3a5',200,840,1060),(yer(7.2),1.5,'1f602',210,880,1150),(yer(8.0),.75,'1f32f',190,190,1180),(yer(34.2),.75,'1f602',220,230,1250),
-(yer(44.2),2.0,'1f973',200,880,1240),(yer(65.5),1.4,'1f60d',210,860,1250),(yer(73.5),2.2,'1f389',230,220,1300),(yer(73.9),1.8,'2728',190,860,1300),(bas[-1]+.35,SON,'1f44b',260,540,560)]
+ST=[(.25,b0-.1,'buildings',230,250,1060),(.45,b0-.3,'video-camera',200,840,1060),(yer(8.0),.75,'fork-knife',190,190,1180),(yer(44.2),2.0,'confetti',200,880,1240),(yer(73.5),2.2,'confetti',230,220,1300),(yer(73.9),1.8,'sparkle',190,860,1300),(bas[-1]+.35,SON,'hand-waving',240,540,490)]
 def test3():   # ikonlu lövhə
     im=Image.new('RGBA',(980,330)); d=ImageDraw.Draw(im); d.rounded_rectangle((40,40,940,290),46,fill=AG); yaz(d,84,185,MT_['lovhe'],'k',84,QR); return np.array(kolge(im))
-T3=(test3(),yer(25.85),3.3,PY+20,'l'); T3I=[(yer(25.9),'1f9ea',490),(yer(26.6),'1fa78',660),(yer(28.0),'1fa7a',830)]
+T3=(test3(),yer(25.85),3.3,PY+20,'l'); T3I=[(yer(25.9),'test-tube',490),(yer(26.6),'drop',660),(yer(28.0),'stethoscope',830)]
 # yuxarıda mərhələ paneli
 AD=MT_['AD']; HV=[yer(25.0),yer(30.3),yer(32.0),yer(48.0)]; HA,HB=yer(16.9),bas[-1]-.1
 def panel(v):
-    im=Image.new('RGBA',(W,250)); d=ImageDraw.Draw(im); d.rounded_rectangle((50,30,1030,215),44,fill=(24,20,24,205))
+    im=Image.new('RGBA',(W,310)); d=ImageDraw.Draw(im); d.rounded_rectangle((50,30,1030,275),52,fill=(24,20,24,215))
+    for x,m in ((172,MT_['m1']),(662,MT_['m2'])): yaz(d,x-en(m,'k',32)/2,254,m,'k',32,(255,140,186,255))
+    d.line((294,214,294,258),fill=(120,112,120,255),width=3)
     for i,(m,ic) in enumerate(AD):
         x=172+i*245; on=i<v; 
         if i<3: d.line((x+62,96,x+183,96),fill=CEH if i<v-1 else (120,112,120,255),width=8)
-        d.ellipse((x-50,46,x+50,146),fill=CEH if on else (78,72,80,255)); c=Image.fromarray(ik(ic,72)); im.alpha_composite(c,(x-66,30)); 
-        if i==0 and v>0: im.alpha_composite(Image.fromarray(ik('2705',40)),(x+2,82))
+        d.ellipse((x-50,46,x+50,146),fill=CEH if on else (78,72,80,255)); c=Image.fromarray(ik(ic+'-sade',58)); im.alpha_composite(c,(x-59,37)); 
+        if i==0 and v>0: im.alpha_composite(Image.fromarray(ik('check',44)),(x+2,82))
         w=en(m,'k',38); yaz(d,x-w/2,192,m,'k',38,AG if on else (170,162,170,255))
     return np.array(im)
 PN=[panel(v) for v in range(5)]
@@ -100,6 +102,9 @@ def ust(f,im,cx,cy,c=1.,s=1.,r=0.):   # im-i mərkəzi (cx,cy) olmaqla üstünə
     h,w=im.shape[:2]; x,y=int(cx-w/2),int(cy-h/2); x0,x1,y0,y1=max(0,x),min(W,x+w),max(0,y),min(H,y+h)
     if x1<=x0 or y1<=y0: return
     im=im[y0-y:y1-y,x0-x:x1-x]; al=im[:,:,3:].astype(np.float32)*(c/255); f[y0:y1,x0:x1]=(f[y0:y1,x0:x1]*(1-al)+im[:,:,2::-1]*al).clip(0,255).astype(np.uint8)
+HL=np.zeros((420,420,4),np.uint8); HL[:,:,:3]=255; _h=np.zeros((420,420),np.uint8); cv2.circle(_h,(210,210),190,255,9,cv2.LINE_AA); HL[:,:,3]=_h
+def halqa(f,x,y,t):
+    if 0<t<.5: q=t/.5; ust(f,HL,x,y,.75*(1-q),.42+.75*(1-(1-q)**3))
 def gz(t,a,u): return min(1,(t-a)/.1,(a+u-t)/.14)
 def qoy(f,q,t):
     im,a,u,cy,tip=q
@@ -108,16 +113,16 @@ def hamisi(f,t):
     if HA<=t<HB:
         v=sum(t>=x for x in HV[:3]); k=el(t-HA,.6); ust(f,PN[v],W/2,-140+375*k,min(1,(HB-t)/.2))
         for i,x in enumerate(HV):
-            if 0<=t-x<.7: ust(f,ik(AD[i][1],72),172+i*245,235-125+96,1,1+1.1*np.sin(np.pi*(t-x)/.7))
+            if 0<=t-x<.7: ust(f,ik(AD[i][1]+'-sade',58),172+i*245,235-155+96,1,1+1.1*np.sin(np.pi*(t-x)/.7))
     for q in Q: qoy(f,q,t)
     qoy(f,T3,t)
     for a,ic,x in T3I:
-        if a<=t<T3[1]+T3[2]: ust(f,ik(ic,130),x,T3[3],gz(t,a,T3[1]+T3[2]-a),el(t-a),6*np.sin(t*5+x))
+        if a<=t<T3[1]+T3[2]: ust(f,ik(ic,130),x,T3[3],gz(t,a,T3[1]+T3[2]-a),el(t-a),-16*np.exp(-9*(t-a)))
     for u,ims,e0,ic,h in A2:
         if u[0]<=t<e0:
-            i=min(len(ims)-1,int(np.searchsorted(u,t,'right'))-1); k=el(t-u[0],.35); ust(f,ims[i],W/2,PY+h/2-60,gz(t,u[0],e0-u[0]),.85+.15*k); ust(f,ik(ic,190),W/2,PY-150,gz(t,u[0],e0-u[0]),el(t-u[0]-.08),7*np.sin(t*4))
+            i=min(len(ims)-1,int(np.searchsorted(u,t,'right'))-1); k=el(t-u[0],.35); ust(f,ims[i],W/2,PY+h/2-60,gz(t,u[0],e0-u[0]),.85+.15*k); halqa(f,W/2,PY-150,t-u[0]-.1); ust(f,ik(ic,176),W/2,PY-150,gz(t,u[0],e0-u[0]),el(t-u[0]-.08),-16*np.exp(-9*(t-u[0])))
     for a,u,ic,z,x,y in ST:
-        if a<=t<a+u: ust(f,ik(ic,z),x,y+10*np.sin(t*3+x),gz(t,a,u),el(t-a),9*np.sin(t*4+x))
+        if a<=t<a+u: ust(f,ik(ic,z),x,y+10*np.sin(t*3+x),gz(t,a,u),el(t-a),-16*np.exp(-9*(t-a)))
 def kadrlar(a,m):
     f,o=(('s1',0) if a<KES else ('s2',KES)); p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(0,a-o):.3f}','-i',str(S/f'{f}.mp4'),'-frames:v',str(m),'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE); son=None
     for _ in range(m):
@@ -142,6 +147,8 @@ def sehne(yalniz=None):
             s=z*(1+.035*k/n[i]); w,h=720/s,1280/s; x0=np.clip(px[0]-w/2,0,720-w); y0=np.clip(px[1]+60-h/2,0,1280-h)
             M=np.float32([[W/w,0,-x0*W/w],[0,H/h,-y0*H/h]]); r=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); r=reng(r,g); r=cv2.addWeighted(r,1.4,cv2.GaussianBlur(r,(9,9),2.0),-.4,0)
             if i==len(GIR) and k<5: r=cv2.addWeighted(r,1-(1-k/5)*.6,np.full_like(r,255),(1-k/5)*.6,0)
+            q=(k-n[i]+6)/5 if i==KC else (5-k)/5 if i==KC+1 else 0   # ön kameraya keçid: sürətli yana sovrulma
+            if q>0: q=min(1,q); r=np.roll(cv2.blur(r,(int(20+330*q),1)),int((-1 if i==KC else 1)*420*q*q),1)
             son=r; yield t,r
     if yalniz is None or len(SEQ)-1 in yalniz:
         b=cv2.GaussianBlur(son,(0,0),22)*.55
@@ -169,7 +176,7 @@ def ses():
         L=int(.4*SR); y=np.convolve(rg.normal(size=L),np.ones(9)/9,'same')*np.sin(np.linspace(0,np.pi,L))**3*g; i=max(0,int((p-.2)*SR)); y=y[:N-i]; m[i:i+len(y)]+=y
     def pop(p):
         t=np.arange(int(.09*SR))/SR; y=np.sin(2*np.pi*(520*t+2600*t*t))*np.exp(-t*45)*.17; i=int(p*SR); m[i:i+len(y)]+=y[:N-i]
-    [vuh(b) for b in bas[1:len(GIR)+1]]; vuh(bas[-1]); [pop(x) for x in sorted({round(y,2) for y in [q[1] for q in Q[1:-1]]+[q[0][0] for q in A2]+[q[0] for q in ST]+[q[0] for q in T3I]+HV})]
+    [vuh(b) for b in bas[1:len(GIR)+1]]; vuh(bas[-1]); vuh(bas[KC+1],.4); [pop(x) for x in sorted({round(y,2) for y in [q[1] for q in Q[1:-1]]+[q[0][0] for q in A2]+[q[0] for q in ST]+[q[0] for q in T3I]+HV})]
     x=v*1.0+m; x/=max(1,abs(x).max()); w=wave.open(str(S/'m.wav'),'wb'); w.setparams((1,2,SR,0,'NONE','')); w.writeframes((x*32000).astype(np.int16).tobytes()); w.close()
 KOD=['-c:v','libx264','-crf','20','-preset','fast','-maxrate','9M','-bufsize','18M','-pix_fmt','yuv420p','-g','60']
 def bol(k):   # planları kadr sayına görə k hissəyə bölür
