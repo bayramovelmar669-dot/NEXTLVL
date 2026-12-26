@@ -1,0 +1,34 @@
+{
+ "ad": "Üslub sınağı",
+ "kural": "POZULMUŞ ÜZ",
+ "ses": "ahmet",
+ "hiz": 8,
+ "muzik": "yok",
+ "isik": "gece",
+ "planlar": [
+  {
+   "soz": "Atam hər il ailəmizin şəklini qələmlə çəkirdi.",
+   "bekle": 0.45
+  },
+  {
+   "soz": "Hər şəkildə bir üz pozulmuşdu.",
+   "bekle": 0.7
+  },
+  {
+   "soz": "Atam öləndən qırx gün sonra həmin şəkilləri tapdım.",
+   "bekle": 0.6
+  },
+  {
+   "soz": "Altından bir qız üzü çıxdı.",
+   "bekle": 1.0
+  },
+  {
+   "soz": "Anam dedi: sənin heç vaxt bacın olmayıb.",
+   "bekle": 0.8
+  },
+  {
+   "soz": "Kim yalan deyir: atam, yoxsa anam?",
+   "bekle": 2.4
+  }
+ ]
+}
